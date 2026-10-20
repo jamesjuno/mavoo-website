@@ -330,6 +330,156 @@ p {
   color: var(--text-muted);
 }
 
+/* The policy and terms themselves: short sections, lists and a few tables. */
+.page .updated {
+  margin-top: 12px;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+}
+
+.toc {
+  margin-top: 28px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.toc h2 {
+  font-size: 1rem;
+}
+
+.toc ol {
+  margin: 12px 0 0;
+  padding-left: 1.5em;
+  color: var(--text-faint);
+  font-size: 0.9375rem;
+}
+
+.toc li + li {
+  margin-top: 4px;
+}
+
+.legal h2 {
+  margin-top: 44px;
+  font-size: 1.375rem;
+  scroll-margin-top: 16px;
+}
+
+.legal p,
+.legal li,
+.legal td,
+.legal th {
+  color: var(--text-muted);
+}
+
+.legal strong {
+  color: var(--text);
+}
+
+.legal ul,
+.legal ol {
+  margin: 16px 0 0;
+  padding-left: 1.4em;
+}
+
+.legal li + li,
+.legal li > ul,
+.legal li > ol {
+  margin-top: 8px;
+}
+
+.legal li::marker {
+  color: var(--accent);
+}
+
+/* On a phone each table row is a card: its first cell as the heading, then each other cell under its
+   column's name. Wider screens draw a real table. */
+.table-wrap {
+  margin-top: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 639px) {
+  .legal thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .legal table,
+  .legal tbody,
+  .legal tr,
+  .legal th,
+  .legal td {
+    display: block;
+  }
+
+  .legal tbody tr {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .legal tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .legal tbody th,
+  .legal tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .legal tbody td {
+    margin-top: 6px;
+  }
+
+  .legal td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--text-faint);
+    font-size: 0.8125rem;
+  }
+
+  /* With only two columns the label adds nothing. */
+  .legal td:nth-child(2):last-child::before {
+    content: none;
+  }
+}
+
+.legal th,
+.legal td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.legal thead th {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.legal tbody th {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.legal tbody tr:last-child th,
+.legal tbody tr:last-child td {
+  border-bottom: 0;
+}
+
 .site-footer {
   padding: 32px 0 40px;
   border-top: 1px solid var(--border);

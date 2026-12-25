@@ -1,11 +1,16 @@
-/* Mavoo's front page. The street is one picture, 330 wide for every 100 tall, and everything on it is measured in --u,
-   a hundredth of the screen's height, so the building, the phones and the words always keep their places. */
+/* Mavoo's front page. The street is one picture, 330 wide for every 100 tall (and its last piece again, the other way round), and
+   everything on it is measured in --u, a hundredth of the screen's height, so the building, the phones and the words always keep their
+   places. Two ways along it: on a phone (or anything touched) it's swiped sideways by the phone itself, and no script moves anything, as
+   that was slow and jerky on a real one; with a mouse, scrolling down walks along it (home.js). */
 @font-face{font-family:Mavoo;src:url(fonts/inter-display-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:Body;src:url(fonts/inter-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Body;src:url(fonts/inter-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
 :root{color-scheme:dark;--night:#1a0b3a;--ink:#fff;--soft:#d9ccff;--lilac:#b79bff;--pink:#f43f8e;--u:max(1vh,5.6px);--side:max(20px,env(safe-area-inset-left,0px));--display:Mavoo,"SF Pro Display",system-ui,sans-serif}
 @supports(height:1lvh){:root{--u:max(1lvh,5.6px)}}
+@supports(height:1svh){@media not all and (pointer:fine){:root{--u:max(1svh,5.6px)}}}
 *{box-sizing:border-box;min-width:0;margin:0}
+/* swiping right at the start of the street mustn't leave the page */
+html,body{overscroll-behavior-x:none}
 html{background:var(--night);-webkit-text-size-adjust:100%;scroll-padding-top:0}
 body{background:var(--night);color:var(--ink);font:500 17px/1.5 Body,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,.sign,.logo{font-family:var(--display);font-weight:800;letter-spacing:-.036em;line-height:.99}
@@ -16,30 +21,37 @@ i{font-style:normal}ul{list-style:none;padding:0}a{color:inherit}
 .get{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:27px;background:#fff;color:#1a0b3a;font:600 18px/1.1 Body,system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;box-shadow:0 10px 34px rgba(10,0,34,.45)}
 
 /* ---------- the street ---------- */
-.street{--hero:100vw;--stop:calc(var(--u)*46);--long:calc(var(--hero) + var(--stop)*5);position:relative;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.street{--hero:100vw;--stop:calc(var(--u)*46);--step:var(--stop);--end:max(0px,(100vw - var(--step))/2);--long:min(calc(var(--u)*385),calc(var(--hero) + var(--step)*5 + var(--end)));position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory}
 .street::-webkit-scrollbar{display:none}
+/* upright, there's one stop to a screen, so the next one's words don't show at the edge */
+@media(max-aspect-ratio:3/4){.street{--step:max(var(--stop),min(88vw,calc(var(--u)*58)))}}
 @media(min-aspect-ratio:1/1){.street{--hero:min(52vw,calc(var(--u)*100))}}
 .view{height:calc(var(--u)*100)}
-.world{position:relative;width:max(var(--long),100vw);height:100%;overflow:hidden;background:#1a0b3a url(images/street.webp) 0 0/auto 100% no-repeat;will-change:transform}
-.world::before{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(rgba(20,6,46,.72),rgba(20,6,46,.34) 58%,rgba(20,6,46,0))}
-.room{position:absolute;overflow:hidden;opacity:0;transition:opacity 1.1s ease;box-shadow:0 0 calc(var(--u)*2.4) var(--g);background:url(images/lights.webp) no-repeat;cursor:pointer}.room.on{opacity:1}
-@media(scripting:none){.world{background-image:url(images/street-lit.webp)}}
+/* nothing between the street and its stops may have overflow:hidden, or the stops stop it no longer: the picture is cut off on its own */
+.world{position:relative;width:max(var(--long),100vw);height:100%;background:#1a0b3a}
+.ground{position:absolute;inset:0;display:flex;overflow:hidden}.ground i{flex:none;width:calc(var(--u)*55);height:100%;background:0 0/calc(100% + 1px) 100% no-repeat}
+.ground i:nth-child(1){background-image:url(images/street-1.webp)}.ground i:nth-child(2){background-image:url(images/street-2.webp)}.ground i:nth-child(3){background-image:url(images/street-3.webp)}
+.ground i:nth-child(4){background-image:url(images/street-4.webp)}.ground i:nth-child(5){background-image:url(images/street-5.webp)}.ground i:nth-child(n+6){background-image:url(images/street-6.webp)}.ground i:nth-child(7){transform:scaleX(-1)}
+.ground::after{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(rgba(20,6,46,.72),rgba(20,6,46,.34) 58%,rgba(20,6,46,0))}
+.room{position:absolute;overflow:hidden;opacity:0;box-shadow:0 0 calc(var(--u)*2.4) var(--g);background:url(images/lights.webp) no-repeat;cursor:pointer}.room.on{opacity:1}.room.slow{transition:opacity 1.1s ease}
+@media(scripting:none){.ground{display:none}.world{background:#1a0b3a url(images/street-lit.webp) 0 0/auto 100% no-repeat}}
 /* its name, standing on the roof */
 .sign{position:absolute;left:calc(var(--hero) - var(--u)*21.5);top:calc(var(--u)*17.2);font-size:calc(var(--u)*5.7);color:#fff}
-.sign span{position:relative;display:block;filter:drop-shadow(0 0 calc(var(--u)*1.1) rgba(168,85,247,.85));text-shadow:.02em .02em 0 #3b1d78,.04em .04em 0 #3b1d78,.06em .06em 0 #2a1259,.075em .075em 0 #180935}
+.sign span{position:relative;display:block;text-shadow:.02em .02em 0 #3b1d78,.04em .04em 0 #3b1d78,.06em .06em 0 #2a1259,.075em .075em 0 #180935,0 0 .16em rgba(168,85,247,.9),0 0 .42em rgba(168,85,247,.75)}
 .sign i{color:#b9a2ff}
 .sign::before,.sign::after{content:"";position:absolute;background:#2b1753}
 .sign::before{left:0;right:-2%;top:104%;height:max(2px,.05em)}
 .sign::after{left:4%;right:4%;top:101%;height:calc(var(--u)*24.700 - var(--u)*17.200 - var(--u)*5.700);background:repeating-linear-gradient(90deg,#2b1753 0 max(2px,.045em),transparent 0 .44em)}
-.hero{position:absolute;left:0;top:0;width:var(--hero);height:100%;pointer-events:none}
+.hero{position:absolute;left:0;top:0;width:var(--hero);height:100%;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
 .hero h1{position:absolute;left:var(--side);top:max(26px,calc(var(--u)*3.6));font-size:min(calc(var(--u)*5.900),13.200vw);text-shadow:0 4px 30px rgba(14,2,36,.5)}
 .hero h1 span{display:block}
-.cta{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:calc(var(--u)*17) var(--side) calc(26px + 100lvh - 100svh);text-align:center}
-.cta::before{content:"";position:absolute;z-index:-1;inset:0 -8% 0 0;background:linear-gradient(rgba(18,6,42,0),rgba(18,6,42,.80) 55%,rgba(18,6,42,.94));-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.cta{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:calc(var(--u)*17) var(--side) 32px;text-align:center}
+.cta::before{content:"";position:absolute;z-index:-1;inset:0 -12%;background:radial-gradient(50% 100% at 50% 100%,rgba(18,6,42,.96),rgba(18,6,42,.86) 45%,rgba(18,6,42,.45) 74%,rgba(18,6,42,0))}
 .cta .get{font-size:19px;min-height:58px;padding:0 34px}.who{margin-top:12px;color:var(--soft);font-weight:600;font-size:16px}
-.down{margin-top:16px;color:#fff;font-weight:600;font-size:15px}.down::after{content:"";display:block;width:11px;height:11px;margin:7px auto 0;border:solid #fff;border-width:0 2.500px 2.500px 0;transform:rotate(-45deg)}.js .down::after{transform:rotate(45deg);animation:nod 2.2s ease-in-out infinite}
-@keyframes nod{50%{transform:translateY(6px) rotate(45deg)}}
-.stop{position:absolute;top:0;left:calc(var(--hero) + var(--stop)*var(--n));width:var(--stop);height:100%;text-align:center;scroll-snap-align:center}
+.down{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:10px 14px;border:0;background:none;color:#fff;font:600 16px/1.2 Body,system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+.down::after{content:"";width:10px;height:10px;border:solid #fff;border-width:2.500px 2.500px 0 0;transform:rotate(45deg);animation:nod 2.2s ease-in-out 1s 4}
+@keyframes nod{50%{transform:translateX(7px) rotate(45deg)}}
+.stop{position:absolute;top:0;left:calc(var(--hero) + var(--step)*(var(--n) + .5) - var(--stop)/2);width:var(--stop);height:100%;text-align:center;scroll-snap-align:center;scroll-snap-stop:always}
 .s1{--n:0}.s2{--n:1}.s3{--n:2}.s4{--n:3}.s5{--n:4}
 .stop h2{padding-top:calc(var(--u)*4.700);font-size:calc(var(--u)*6);text-shadow:0 4px 30px rgba(14,2,36,.55)}
 .stop>p{margin-top:calc(var(--u)*1.300);padding:0 6px;font-size:max(14px,calc(var(--u)*1.900));font-weight:600;line-height:1.25;letter-spacing:-.012em;color:#eee6ff;text-shadow:0 2px 16px rgba(14,2,36,.9);white-space:nowrap}
@@ -56,11 +68,16 @@ i{font-style:normal}ul{list-style:none;padding:0}a{color:inherit}
 .s2 .pin{right:-9%;top:42%}.s3 .pin{right:-7%;top:56%}.s4 .pin{right:-7%;top:34%}
 .js .stop:not(.seen) :is(.face,.pin){transform:scale(0)}
 
-/* scrolling down walks along it (home.js sets how long the walk is) */
-.js .street{overflow:visible;height:calc(var(--u)*100 + var(--walk,0px))}
-.js .view{position:sticky;top:0;overflow:hidden}
-.mark{position:absolute;left:0;width:1px;height:calc(var(--u)*100);pointer-events:none;scroll-snap-align:start}
-@media(max-aspect-ratio:1/1){html.js{scroll-snap-type:y proximity}}
+/* which stop you're at (home.js puts them there), on an upright phone or iPad that's swiped */
+.dots{position:absolute;z-index:3;left:0;right:0;top:calc(var(--u)*100 - 16px);top:calc(min(var(--u)*100,100svh) - 16px);display:flex;justify-content:center;gap:8px;pointer-events:none}
+.dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.38}.dots i.on{opacity:1}.walk .dots{display:none}@media not all and (max-aspect-ratio:3/4) and (min-height:540px){.dots{display:none}}
+
+/* with a mouse, scrolling down walks along it (home.js sets how long the walk is, and moves it) */
+.walk .street{--step:var(--stop);--end:0px;overflow:visible;height:calc(var(--u)*100 + var(--walk,0px))}
+.walk .view{position:sticky;top:0;overflow:hidden}
+.walk .world{will-change:transform}
+.walk .down{display:block}.walk .down::after{display:block;margin:7px 0 0 2px;border-width:0 2.500px 2.500px 0;animation-name:nod-down}
+@keyframes nod-down{50%{transform:translateY(6px) rotate(45deg)}}
 
 /* ---------- the bridge ---------- */
 .end{position:relative;overflow:hidden;isolation:isolate}
@@ -84,10 +101,11 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margi
 
 @media(min-aspect-ratio:1/1){
   .hero h1{left:max(4vw,28px);font-size:min(calc(var(--u)*6.300),5.600vw)}
-  .cta{padding-left:max(4vw,28px);padding-bottom:calc(var(--u)*5);text-align:left}.cta::before{right:0;-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 96%);mask-image:linear-gradient(90deg,#000 40%,transparent 96%)}.down::after{margin-left:2px}
+  .cta{padding-left:max(4vw,28px);padding-bottom:calc(var(--u)*5);text-align:left}.cta::before{inset:0;background:radial-gradient(100% 100% at 0 100%,rgba(18,6,42,.94),rgba(18,6,42,.84) 40%,rgba(18,6,42,.42) 72%,rgba(18,6,42,0))}
 }
 @media(min-width:760px){
   .in{grid-template-columns:1fr auto;align-items:center;text-align:left;justify-items:start;gap:60px;padding-inline:40px}.say h2{font-size:clamp(50px,6.300vw,88px);white-space:nowrap}
   .facts ul{grid-template-columns:1fr 1fr}
 }
+@media(pointer:fine){.street{scrollbar-width:thin}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

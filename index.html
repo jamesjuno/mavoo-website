@@ -22,8 +22,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-display-800.woff2" crossorigin>
-  <link rel="preload" as="image" href="images/street.webp">
-  <link rel="stylesheet" href="home.css">
+  <link rel="preload" as="image" href="images/street-1.webp">
+  <link rel="stylesheet" href="home.css?v=2">
 </head>
 <body>
   <a class="skip" href="#more">Skip to the details</a>
@@ -31,6 +31,7 @@
     <section id="street" class="street" aria-label="What Mavoo does">
       <div class="view">
         <div class="world" id="world">
+          <div class="ground" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="rooms" id="rooms" aria-hidden="true"></div>
           <p class="sign" aria-hidden="true"><span>mav<i>oo</i></span></p>
 
@@ -39,7 +40,7 @@
             <div class="cta">
               <p class="get">Coming soon to iPhone</p>
               <p class="who">For students, 18 and over</p>
-              <p class="down" aria-hidden="true">Have a look round</p>
+              <button class="down" id="down" type="button">Have a look round</button>
             </div>
           </header>
 
@@ -73,7 +74,7 @@
 
           <article class="stop s5">
             <h2>You choose<br>who sees you.</h2>
-            <p>Go Private, and only friends see your plans</p>
+            <p>Go Private, and it’s friends only</p>
             <img class="phone" src="images/app-private.webp" width="402" height="874" alt="Public or private? Private is chosen: only your friends can see your halls and plans.">
           </article>
         </div>
@@ -120,6 +121,6 @@
     <p>Mavoo Ltd, registered in England and Wales, company number 17501982. Registered office: 7 Bassington Lane Industrial Estate, Cramlington, NE23 8AD.</p>
     <p>The people and places in the pictures are made up.</p>
   </footer>
-  <script src="home.js"></script>
+  <script src="home.js?v=2"></script>
 </body>
 </html>

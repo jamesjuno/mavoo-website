@@ -47,7 +47,7 @@ i{font-style:normal}ul{list-style:none;padding:0}a{color:inherit}
 .hero h1 span{display:block}
 .cta{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:calc(var(--u)*17) var(--side) 32px;text-align:center}
 .cta::before{content:"";position:absolute;z-index:-1;inset:0 -12%;background:radial-gradient(50% 100% at 50% 100%,rgba(18,6,42,.96),rgba(18,6,42,.86) 45%,rgba(18,6,42,.45) 74%,rgba(18,6,42,0))}
-.cta .get{font-size:19px;min-height:58px;padding:0 34px}.who{margin-top:12px;color:var(--soft);font-weight:600;font-size:16px}
+.cta .get{pointer-events:auto;font-size:19px;min-height:58px;padding:0 34px}.who{margin-top:12px;color:var(--soft);font-weight:600;font-size:16px}
 .down{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:10px 14px;border:0;background:none;color:#fff;font:600 16px/1.2 Body,system-ui,sans-serif;cursor:pointer;pointer-events:auto}
 .down::after{content:"";width:10px;height:10px;border:solid #fff;border-width:2.500px 2.500px 0 0;transform:rotate(45deg);animation:nod 2.2s ease-in-out 1s 4}
 @keyframes nod{50%{transform:translateX(7px) rotate(45deg)}}
